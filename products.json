@@ -10,14 +10,6 @@
  },
  "products": [
   {
-   "id": "mwjsh5q4",
-   "img": "images/mwjsh5q4.jpg",
-   "ar": "عصير بيتي كوكتيل",
-   "price": 10,
-   "qty": 10,
-   "cat_ar": "مشروبات"
-  },
-  {
    "id": "mwjs7srq",
    "img": "images/mwjs7srq.jpg",
    "ar": "اندومي خضار حار",
