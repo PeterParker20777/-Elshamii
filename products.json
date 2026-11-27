@@ -10,14 +10,6 @@
  },
  "products": [
   {
-   "id": "mwjsky5n",
-   "img": "images/mwjsky5n.jpg",
-   "ar": "عصير بيتي تفاح",
-   "price": 10,
-   "qty": 4,
-   "cat_ar": "مشروبات"
-  },
-  {
    "id": "mwjshwja",
    "img": "images/mwjshwja.jpg",
    "ar": "عصير بيتي برتقال",
