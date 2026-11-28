@@ -1384,21 +1384,5 @@
    "e": "🥫"
   }
  ],
- "offers": [
-  {
-   "id": "mwjth23q",
-   "title": "عرض نهائيه الاسبوع",
-   "discount": 5,
-   "items": [
-    "mwjqaupe",
-    "mwjqc2z6",
-    "mwjs8yld",
-    "mwzm05de18",
-    "mwzm05de1"
-   ],
-   "end": "2026-11-29",
-   "limit": 0,
-   "active": true
-  }
- ]
+ "offers": []
 }
