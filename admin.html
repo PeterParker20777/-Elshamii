@@ -65,6 +65,18 @@ th{background:var(--gl);color:var(--g)}
 .opl label{display:flex;gap:10px;align-items:center;padding:9px 12px;margin:0;border-bottom:1px solid var(--line);font-weight:600}
 .opl label:last-child{border:0}
 .opl input{width:auto;accent-color:var(--g)}
+.pbar{height:8px;background:var(--gl);border-radius:6px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.rv{display:grid;gap:10px;margin-top:12px}
+.rvi{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.rvn{font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.rvn small{color:var(--mut);font-weight:600}
+.rvi input{font:inherit}
+.rvc{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.rvc button{flex:none;border:3px solid transparent;border-radius:12px;padding:0;background:var(--gl);width:84px;height:84px;overflow:hidden;position:relative}
+.rvc button.on{border-color:var(--g)}
+.rvc button.on::after{content:"✓";position:absolute;top:3px;inset-inline-end:3px;background:var(--g);color:#fff;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:20px;text-align:center}
+.rvc img{width:100%;height:100%;object-fit:cover;display:block}
 .note{color:var(--mut);font-size:14px;margin:6px 0}
 .err{color:var(--r);font-weight:600;margin-top:8px}
 .fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translateX(-50%);background:var(--y);color:#13201a;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;box-shadow:0 8px 22px rgba(245,179,1,.45);z-index:25;white-space:nowrap}
@@ -124,6 +136,26 @@ html[dir=rtl] .fab{transform:translateX(50%)}
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="flex:1;margin:0">🎁 العروض</h2><button class="btn" id="oadd">＋ عرض جديد</button></div>
     <p class="note">اعمل عرض بخصم % على مجموعة منتجات، وحدد تاريخ انتهاء وحد أقصى للقطع لو عايز. بيظهر للعملاء كبانر في أول الموقع.</p>
     <div id="offList"></div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ صور المنتجات</h2>
+    <p class="note" id="noimg"></p>
+    <div class="act">
+      <button class="btn" id="aiGo">🔍 دوّر على صور تلقائياً</button>
+      <button class="btn sec" id="aiStop" hidden>وقّف البحث</button>
+    </div>
+    <p class="note">بيتعرّف على الماركة والنكهة من اسم المنتج (شيبسي، بيبسي، اندومي...) ويدوّر في قاعدة بيانات المنتجات الغذائية بس، مش على الإنترنت كله. اللي مطابق بيتحدد لوحده وإنت بتراجع وتدوس «اعتمد». الصورة الغلط تتلغي بضغطة.</p>
+    <div class="pbar" id="aiBar" hidden><i id="aiBarI"></i></div>
+    <p class="note" id="aiTxt"></p>
+    <div id="aiTop" hidden class="act" style="margin-top:8px"><button class="btn" id="aiApply">اعتمد المختار</button><button class="btn sec" id="aiClear">إلغاء الكل</button></div>
+    <div class="rv" id="aiRev"></div>
+    <h3 id="aiNoneH" hidden style="margin:18px 0 0;font-size:15px">مالقيتش لهم اقتراحات. اكتب كلمة بحث بالإنجليزي وجرّب:</h3>
+    <div class="rv" id="aiNone"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <label for="bf">📁 رفع صور كتير مرة واحدة</label>
+    <input id="bf" type="file" accept="image/*" multiple>
+    <p class="note">سمّي كل صورة باسم المنتج بالظبط (مثلاً: <b>شيبسي بطعم الطماطم.jpg</b>) وهتتربط بالمنتج لوحدها. أو افتح «تعديل» على أي منتج وارفع صورته لوحده.</p>
   </div>
 
   <div class="card">
@@ -258,7 +290,7 @@ async function putImage(path,base64){
   if(!res.ok)throw await ghErr(res,"فشل رفع الصورة");
 }
 async function delImage(path){
-  try{if(!path)return;const g=await api(path);if(!g.ok)return;const j=await g.json();
+  try{if(!path||/^https?:/.test(path))return;const g=await api(path);if(!g.ok)return;const j=await g.json();
     await api(path,{method:"DELETE",body:JSON.stringify({message:"حذف صورة",sha:j.sha})})}catch(e){}
 }
 function resize(file,max=700,png=false){
@@ -324,7 +356,7 @@ function render(){
         </div>
       </div>
     </div>`).join(""):`<p class="note" style="text-align:center;padding:20px 0">مفيش منتجات هنا.</p>`;
-  renderCats();renderOff();
+  renderCats();renderOff();renderImgStat();
 }
 function renderCats(){
   const C=DB.categories;
@@ -414,6 +446,152 @@ $("offList").addEventListener("click",e=>{
   if(b.dataset.oa==="tg")run(async()=>{o.active=o.active===false;await saveDB((o.active?"تشغيل عرض: ":"إيقاف عرض: ")+o.title);render()},"✅ اتغيّرت حالة العرض");
   if(b.dataset.oa==="dl"&&confirm("تحذف عرض «"+o.title+"»؟"))run(async()=>{DB.offers.splice(i,1);await saveDB("حذف عرض: "+o.title);render()},"✅ اتحذف العرض");
 });
+
+/* ===== صور المنتجات ===== */
+let AI={},aiStopF=false,AI_GAP=6200;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const nz=(s,ext)=>{s=String(s||"");if(ext)s=s.replace(/\.[^.]+$/,"");return s.normalize("NFKC").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\s_\-]+/g," ").trim().toLowerCase()};
+const BRANDS={"شويبس":"schweppes","اندومي":"indomie","اوريو":"oreo","شيبسي":"chipsy","دوريتوس":"doritos","بيبسي":"pepsi","ميراندا":"mirinda","تويست":"twist","ستينج":"sting","فولت":"volt","فيروز":"fayrouz","بيريل":"birell","كوكاكولا":"coca cola","بيتي":"beyti","مكرونتو":"macaronto","جهينه":"juhayna","نسكافيه":"nescafe","رودس":"rhodes","مولتو":"molto","مورو":"moro","ليبتون":"lipton","دولفين":"dolphin","العروسه":"arousa","الملكه":"malika","توينكز":"twinkies","هوهوز":"hohos","كريسكو":"crisco","فيوري":"fiori","ديري":"dairy milk","كيت":"kit kat","ماربيلا":"marbella","عبور":"obour","سان":"sun top","لمبادا":"lambada","نستله":"nestle"};
+const GEN={"عصير":"juice","شيكولاته":"chocolate","شوكو":"choco","بسكويت":"biscuit","تونه":"tuna","مكرونه":"pasta","شعريه":"vermicelli","جبنه":"cheese","شاي":"tea","زيت":"oil","مياه":"water","كاتشب":"ketchup","خل":"vinegar","كوفي":"coffee","بن":"coffee","اناناس":"pineapple","ليمون":"lemon","تفاح":"apple","مانجو":"mango","نعناع":"mint","رمان":"pomegranate","جوافه":"guava","كوكتيل":"cocktail","برتقال":"orange","فراوله":"strawberry","فروله":"strawberry","توت":"berry","بطيخ":"watermelon","خوخ":"peach","بندق":"hazelnut","فانيليا":"vanilla","موكا":"mocha","طماطم":"tomato","شطه":"chili","فلفل":"pepper","ملح":"salt","فراخ":"chicken","لحمه":"beef","سجق":"sausage","يوسفي":"mandarin","ميلك":"milk","كولا":"cola","دايت":"diet","ساده":"plain","خضار":"vegetables","رول":"roll"};
+function aiTokens(name){
+  const t=nz(name).split(" "),b=[],g=[];
+  t.forEach((w,i)=>{
+    const w2=w.replace(/^ال/,"");
+    if(w==="سفن"&&t[i+1]==="اب"){b.push("7up");return}
+    const bb=BRANDS[w]||BRANDS[w2],gg=GEN[w]||GEN[w2];
+    if(bb)b.push(bb);else if(gg)g.push(gg);
+  });
+  return{b:[...new Set(b)],g:[...new Set(g)]};
+}
+const inc=(text,k)=>text.toLowerCase().includes(k);
+function scoreOf(tk,text){
+  const bAll=tk.b.length&&tk.b.every(k=>inc(text,k)),bAny=tk.b.some(k=>inc(text,k));
+  const gf=tk.g.length?tk.g.filter(k=>inc(text,k)).length/tk.g.length:1;
+  return{bAll,bAny,gf,s:(tk.b.length?(tk.b.filter(k=>inc(text,k)).length/tk.b.length)*0.6:0.6)+gf*0.4};
+}
+async function jget(url){
+  let r=await fetch(url);
+  if(r.status===429){await sleep(30000);r=await fetch(url)}
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json();
+}
+/* بيدوّر في قاعدة بيانات المنتجات الغذائية بس (Open Food Facts)، وبيتجاهل أي نتيجة مش مطابقة للمنتج */
+async function aiFind(p,custom){
+  const tk=custom?{b:[],g:custom.toLowerCase().split(/\s+/).filter(w=>w.length>=3)}:aiTokens(p.ar);
+  const words=[...tk.b,...tk.g];
+  if(!words.length)return{c:[],sel:-1,usedOff:false};
+  const q=encodeURIComponent(custom||words.join(" ").split(" ").slice(0,6).join(" "));
+  const K=aiFind.k||(aiFind.k={});
+  let c,usedOff=false;
+  if(K[q])c=K[q].map(x=>({...x}));
+  else{
+    c=[];usedOff=true;
+    try{
+      const d=await jget(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${q}&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,image_front_url,image_front_small_url`);
+      (d.products||[]).forEach(x=>{const u=x.image_front_url||x.image_front_small_url;if(u)c.push({u,th:x.image_front_small_url||u,t:(x.brands||"")+" "+(x.product_name||"")})});
+    }catch(e){}
+    K[q]=c.map(x=>({...x}));
+  }
+  c.forEach(x=>Object.assign(x,scoreOf(tk,x.t)));
+  c=c.filter(x=>tk.b.length?x.bAny:x.gf>0).sort((x,y)=>y.s-x.s).slice(0,5);
+  const sel=(tk.b.length&&c[0]&&c[0].bAll&&c[0].gf>=0.5)?0:-1;
+  return{c,sel,usedOff};
+}
+function rvRow(p){
+  const v=AI[p.id];
+  const cs=v.c.length?`<div class="rvc">${v.c.map((x,i)=>`<button type="button" data-ci="${i}" class="${v.sel===i?"on":""}" title="${esc(x.t)}"><img src="${esc(x.th)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:`<div class="note" style="margin:0 0 4px">مفيش اقتراحات مناسبة للمنتج ده.</div>`;
+  return `<div class="rvi" data-pid="${esc(p.id)}"><div class="rvn"><span>${esc(p.ar)}</span><small>${esc(p.cat_ar||"")}</small></div>${cs}<div style="display:flex;gap:6px;margin-top:8px"><input dir="ltr" placeholder="جرّب كلمة بحث بالإنجليزي، مثلاً: Pepsi can" style="padding:7px 10px;font-size:14px"><button class="btn sec" data-rs type="button" style="padding:6px 12px">🔍</button></div></div>`;
+}
+function placeRow(p){
+  const v=AI[p.id];$(v.c.length?"aiRev":"aiNone").insertAdjacentHTML("beforeend",rvRow(p));
+  $("aiNoneH").hidden=!$("aiNone").children.length;
+}
+function aiCount(){
+  const n=Object.values(AI).filter(v=>v.sel>=0).length;
+  $("aiApply").textContent=n?`اعتمد المختار (${n})`:"اعتمد المختار";$("aiApply").disabled=!n;
+}
+function renderImgStat(){
+  const n=DB.products.filter(p=>!p.img).length;
+  $("noimg").textContent=n?`${n} منتج من غير صورة (من ${DB.products.length}).`:"كل المنتجات عندها صور 👍";
+}
+$("aiStop").onclick=()=>{aiStopF=true};
+$("aiGo").onclick=async()=>{
+  if(busy)return toast("استنى لحظة، في عملية شغالة");
+  const todo=DB.products.filter(p=>!p.img&&!AI[p.id]);
+  if(!todo.length)return toast(DB.products.some(p=>!p.img)?"خلّصت البحث، راجع الاقتراحات تحت":"كل المنتجات عندها صور 👍");
+  aiStopF=false;$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiBar").hidden=false;$("aiTop").hidden=false;
+  let i=0,found=0;
+  for(const p of todo){
+    if(aiStopF)break;i++;
+    $("aiTxt").textContent=`بدوّر على «${p.ar}» (${i} من ${todo.length}). سيب الصفحة مفتوحة.`;$("aiBarI").style.width=(i/todo.length*100)+"%";
+    let r={c:[],sel:-1,usedOff:false};
+    try{r=await aiFind(p)}catch(e){}
+    AI[p.id]={c:r.c,sel:r.sel};
+    if(r.c.length)found++;placeRow(p);
+    aiCount();
+    await sleep(r.usedOff?AI_GAP:300);
+  }
+  $("aiTxt").textContent=aiStopF?`اتوقف البحث. لقيت اقتراحات لـ ${found} منتج.`:`خلّص البحث: لقيت اقتراحات لـ ${found} من ${todo.length} منتج. راجعهم واضغط «اعتمد».`;
+  $("aiGo").disabled=false;$("aiStop").hidden=true;
+};
+function bindRv(el){el.addEventListener("click",async e=>{
+  const rs=e.target.closest("[data-rs]");
+  if(rs){
+    const row=rs.closest("[data-pid]"),p=DB.products.find(x=>x.id===row.dataset.pid),q=row.querySelector("input").value.trim();
+    if(!p||!q)return;rs.disabled=true;rs.textContent="…";
+    let r={c:[],sel:-1};try{r=await aiFind(p,q)}catch(_){}
+    AI[p.id]={c:r.c,sel:r.sel};row.remove();placeRow(p);aiCount();return;
+  }
+  const b=e.target.closest("[data-ci]");if(!b)return;
+  const row=b.closest("[data-pid]"),v=AI[row.dataset.pid],i=+b.dataset.ci;
+  v.sel=v.sel===i?-1:i;
+  row.querySelectorAll("[data-ci]").forEach(x=>x.classList.toggle("on",+x.dataset.ci===v.sel));aiCount();
+})}
+bindRv($("aiRev"));bindRv($("aiNone"));
+$("aiClear").onclick=()=>{Object.values(AI).forEach(v=>v.sel=-1);document.querySelectorAll("#aiRev .rvc button").forEach(x=>x.classList.remove("on"));aiCount()};
+async function urlToB64(u){const r=await fetch(u);if(!r.ok)throw new Error("x");return resize(await r.blob())}
+async function putWithRetry(path,b64){try{await putImage(path,b64)}catch(e){await sleep(1500);await putImage(path,b64)}}
+$("aiApply").onclick=()=>{
+  const picks=Object.entries(AI).filter(([id,v])=>v.sel>=0&&v.c[v.sel]&&DB.products.some(p=>p.id===id));
+  if(!picks.length)return;
+  let hot=0;
+  run(async()=>{
+    let n=0;
+    for(const[id,v]of picks){
+      const p=DB.products.find(x=>x.id===id),u=v.c[v.sel].u;let path=null;
+      setSt(`⏳ برفع صورة ${n+1} من ${picks.length}`);
+      try{path="images/"+Date.now().toString(36)+n+".jpg";await putWithRetry(path,await urlToB64(u))}catch(e){path=null}
+      if(path)p.img=path;else{p.img=u;hot++}
+      n++;if(n%20===0)await saveDB("إضافة صور تلقائية");
+    }
+    await saveDB("إضافة صور تلقائية ("+n+")");
+    picks.forEach(([id])=>{const r=document.querySelector(`#aiRev [data-pid="${id}"]`);if(r)r.remove();delete AI[id]});
+    aiCount();render();
+  },"✅ اتضافت الصور").then(ok=>{if(ok&&hot)toast("✅ اتضافت الصور. "+hot+" منها بتتعرض من مصدرها الأصلي لأن المتصفح منع تنزيلها.",9000)});
+};
+$("bf").onchange=async()=>{
+  const files=[...$("bf").files];if(!files.length)return;
+  const idx=new Map();DB.products.forEach(p=>{const k=nz(p.ar);if(!idx.has(k))idx.set(k,p)});
+  const hit=[],miss=[];
+  files.forEach(f=>{
+    const k=nz(f.name,true);let p=idx.get(k);
+    if(!p){const m=DB.products.filter(x=>nz(x.ar).includes(k)||k.includes(nz(x.ar)));if(m.length===1)p=m[0]}
+    p?hit.push([p,f]):miss.push(f.name);
+  });
+  if(!hit.length){$("bf").value="";return toast("ولا صورة اتطابقت مع اسم منتج. تأكد إن اسم الملف هو اسم المنتج بالظبط.",8000)}
+  if(!confirm(`هتتربط ${hit.length} صورة بمنتجاتها${miss.length?`، و${miss.length} صورة مش لاقيلها منتج (${miss.slice(0,5).join("، ")}${miss.length>5?"…":""})`:""}. تكمل؟`)){$("bf").value="";return}
+  await run(async()=>{
+    let n=0;
+    for(const[p,f]of hit){
+      setSt(`⏳ برفع صورة ${n+1} من ${hit.length}`);
+      const path="images/"+Date.now().toString(36)+n+".jpg",old=p.img;
+      await putWithRetry(path,await resize(f));p.img=path;if(old)await delImage(old);
+      n++;if(n%20===0)await saveDB("رفع صور");
+    }
+    await saveDB("رفع صور ("+n+")");render();
+  },"✅ اتربطت "+hit.length+" صورة بمنتجاتها");
+  $("bf").value="";
+};
 
 /* ===== استيراد إكسيل ===== */
 let IMP=null;
