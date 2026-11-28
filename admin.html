@@ -61,6 +61,10 @@ th,td{padding:6px 10px;text-align:start;border-bottom:1px solid var(--line);whit
 th{background:var(--gl);color:var(--g)}
 .chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600}
 .chk input{width:auto;accent-color:var(--g)}
+.opl{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px;background:var(--card)}
+.opl label{display:flex;gap:10px;align-items:center;padding:9px 12px;margin:0;border-bottom:1px solid var(--line);font-weight:600}
+.opl label:last-child{border:0}
+.opl input{width:auto;accent-color:var(--g)}
 .note{color:var(--mut);font-size:14px;margin:6px 0}
 .err{color:var(--r);font-weight:600;margin-top:8px}
 .fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translateX(-50%);background:var(--y);color:#13201a;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;box-shadow:0 8px 22px rgba(245,179,1,.45);z-index:25;white-space:nowrap}
@@ -96,6 +100,10 @@ html[dir=rtl] .fab{transform:translateX(50%)}
 </div>
 
 <div id="app" hidden>
+  <div class="card" style="display:flex;align-items:center;gap:12px">
+    <div style="flex:1"><b id="ost" style="font-size:19px"></b><div class="note" id="ostn" style="margin:0"></div></div>
+    <button class="btn" id="otg"></button>
+  </div>
   <div class="stats">
     <div class="stat"><b id="s1">0</b><span>كل المنتجات</span></div>
     <div class="stat w"><b id="s2">0</b><span>قرب يخلص</span></div>
@@ -110,6 +118,12 @@ html[dir=rtl] .fab{transform:translateX(50%)}
       <button class="chip" data-f="out">نفد</button>
     </div>
     <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="flex:1;margin:0">🎁 العروض</h2><button class="btn" id="oadd">＋ عرض جديد</button></div>
+    <p class="note">اعمل عرض بخصم % على مجموعة منتجات، وحدد تاريخ انتهاء وحد أقصى للقطع لو عايز. بيظهر للعملاء كبانر في أول الموقع.</p>
+    <div id="offList"></div>
   </div>
 
   <div class="card">
@@ -154,6 +168,8 @@ html[dir=rtl] .fab{transform:translateX(50%)}
     <input id="svf" dir="ltr" inputmode="tel" placeholder="01012345678">
     <label for="swl">رقم المحفظة / انستاباي (لو مختلف)</label>
     <input id="swl" dir="ltr" inputmode="tel" placeholder="سيبه فاضي لو نفس رقم فودافون كاش">
+        <label for="scm">رسالة وقت الإغلاق (اختياري)</label>
+    <input id="scm" placeholder="المحل مقفول دلوقتي، هنفتح الصبح الساعة 9">
     <label for="lg">صورة اللوجو (بتظهر في نص الشريط العلوي)</label>
     <input id="lg" type="file" accept="image/*">
     <img id="lprev" alt="" hidden style="height:56px;margin-top:8px;border-radius:10px;background:var(--g);padding:4px;max-width:100%;object-fit:contain">
@@ -181,6 +197,22 @@ html[dir=rtl] .fab{transform:translateX(50%)}
   <button class="btn big" id="saveP">حفظ المنتج</button>
   <button class="btn sec big" id="cancel" style="margin-top:8px">إلغاء</button>
 </div></div>
+<div class="modal" id="om"><div class="sheet">
+  <h2 id="omt">عرض جديد</h2>
+  <label for="ot">اسم العرض *</label><input id="ot" placeholder="مثلاً: عروض نهاية الأسبوع">
+  <div class="two">
+    <div><label for="od">نسبة الخصم % *</label><input id="od" type="number" inputmode="decimal" min="1" max="99" placeholder="20"></div>
+    <div><label for="ol">أقصى عدد قطع (اختياري)</label><input id="ol" type="number" inputmode="numeric" min="0" placeholder="سيبه فاضي = بدون حد"></div>
+  </div>
+  <label for="oe">آخر يوم للعرض (اختياري)</label><input id="oe" type="date">
+  <label for="oq">المنتجات المشمولة *</label>
+  <input id="oq" type="search" placeholder="🔍 ابحث بالاسم أو القسم...">
+  <div class="act" style="margin-top:8px"><button class="btn sec" id="oall" type="button">اختار كل نتايج البحث</button><button class="btn sec" id="onone" type="button">إلغاء الكل</button><b id="ocnt" style="margin-inline-start:auto"></b></div>
+  <div class="opl" id="opl"></div>
+  <div class="err" id="oerr"></div>
+  <button class="btn big" id="osave">حفظ العرض</button>
+  <button class="btn sec big" id="ocancel" style="margin-top:8px">إلغاء</button>
+</div></div>
 <div id="toast"></div>
 
 <script>
@@ -204,11 +236,12 @@ async function ghErr(res,def){
 }
 async function loadDB(){
   const res=await api("products.json?t="+Date.now());
-  if(res.status===404){DB={settings:{SHOP_AR:"ماركت الشامي",WHATSAPP:"201202636004"},categories:[],products:[]};sha=null;return}
+  if(res.status===404){DB={settings:{SHOP_AR:"ماركت الشامي",WHATSAPP:"201202636004"},categories:[],offers:[],products:[]};sha=null;return}
   if(!res.ok)throw await ghErr(res,"مش قادر أفتح الريبو. اتأكد من الاسم والتوكن");
   const j=await res.json();sha=j.sha;DB=JSON.parse(unb64(j.content));DB.settings=DB.settings||{};DB.products=DB.products||[];syncCats();
 }
 function syncCats(){
+  DB.offers=Array.isArray(DB.offers)?DB.offers.filter(o=>o&&Array.isArray(o.items)):[];
   DB.categories=(DB.categories||[]).filter(c=>c&&c.n);
   DB.products.forEach(p=>{if(p.cat_ar&&!DB.categories.some(c=>c.n===p.cat_ar))DB.categories.push({n:p.cat_ar,e:""})});
 }
@@ -262,8 +295,15 @@ function showApp(){
   ["login"].forEach(i=>$(i).hidden=true);
   ["app","add","out","view"].forEach(i=>$(i).hidden=false);
   const s=DB.settings;
-  $("sa").value=s.SHOP_AR||"";$("sw").value=s.WHATSAPP||"";$("svf").value=s.VF_NUM||"";$("swl").value=s.WALLET_NUM||"";
-  setLogo();render();
+  $("sa").value=s.SHOP_AR||"";$("sw").value=s.WHATSAPP||"";$("scm").value=s.CLOSED_MSG||"";$("svf").value=s.VF_NUM||"";$("swl").value=s.WALLET_NUM||"";
+  setLogo();renderOpen();render();
+}
+function renderOpen(){
+  const o=DB.settings.STORE_OPEN!==false;
+  $("ost").textContent=o?"🟢 المحل مفتوح":"🔴 المحل مقفول";
+  $("ostn").textContent=o?"العملاء يقدروا يطلبوا دلوقتي":"العملاء بيشوفوا المنتجات بس ومش بيقدروا يطلبوا";
+  $("otg").textContent=o?"اقفل المحل":"افتح المحل";
+  $("otg").className="btn"+(o?" del":"");
 }
 function setLogo(){const l=DB.settings.LOGO;$("lprev").hidden=!l;$("rmL").hidden=!l;if(l)$("lprev").src=l}
 const isLow=p=>p.qty>0&&p.qty<=5, isOut=p=>p.qty<=0;
@@ -284,7 +324,7 @@ function render(){
         </div>
       </div>
     </div>`).join(""):`<p class="note" style="text-align:center;padding:20px 0">مفيش منتجات هنا.</p>`;
-  renderCats();
+  renderCats();renderOff();
 }
 function renderCats(){
   const C=DB.categories;
@@ -306,12 +346,13 @@ async function flush(){
 }
 
 $("go").onclick=connect;
+$("otg").onclick=()=>run(async()=>{DB.settings.STORE_OPEN=DB.settings.STORE_OPEN===false;await saveDB(DB.settings.STORE_OPEN?"فتح المحل":"قفل المحل");renderOpen()},"✅ اتغيّرت حالة المحل");
 $("out").onclick=()=>{store.del("tok");location.reload()};
 $("q").oninput=render;
 $("fl").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;document.querySelectorAll("#fl .chip").forEach(c=>c.classList.toggle("on",c===b));render()};
 
 $("saveS").onclick=()=>run(async()=>{
-  const st={SHOP_AR:$("sa").value.trim()||"ماركت الشامي",WHATSAPP:$("sw").value.replace(/\D/g,""),VF_NUM:$("svf").value.replace(/\D/g,""),WALLET_NUM:$("swl").value.replace(/\D/g,""),LOGO:DB.settings.LOGO||""};
+  const st={SHOP_AR:$("sa").value.trim()||"ماركت الشامي",WHATSAPP:$("sw").value.replace(/\D/g,""),VF_NUM:$("svf").value.replace(/\D/g,""),WALLET_NUM:$("swl").value.replace(/\D/g,""),LOGO:DB.settings.LOGO||"",STORE_OPEN:DB.settings.STORE_OPEN!==false,CLOSED_MSG:$("scm").value.trim()};
   const f=$("lg").files[0];let oldLogo=null;
   if(f){const png=f.type==="image/png";const path="images/logo-"+Date.now().toString(36)+(png?".png":".jpg");
     await putImage(path,await resize(f,400,png));oldLogo=st.LOGO;st.LOGO=path}
@@ -321,6 +362,58 @@ $("saveS").onclick=()=>run(async()=>{
 },"✅ اتحفظت الإعدادات");
 $("rmL").onclick=()=>run(async()=>{const old=DB.settings.LOGO;DB.settings.LOGO="";await saveDB("إزالة اللوجو");await delImage(old);setLogo()},"✅ اتشال اللوجو");
 $("lg").onchange=()=>{const f=$("lg").files[0];if(f){$("lprev").src=URL.createObjectURL(f);$("lprev").hidden=false}};
+
+/* ===== العروض ===== */
+let offIdx=null,offSel=new Set();
+function renderOff(){
+  const O=DB.offers;
+  $("offList").innerHTML=O.length?O.map((o,i)=>{
+    const exp=o.end&&new Date(o.end+"T23:59:59")<new Date();
+    const st=exp?"⌛ منتهي":(o.active===false?"⏸️ موقوف":"🟢 شغّال");
+    return `<div class="crow"><span class="ce">🎁</span><span class="cn">${esc(o.title)} <small>— خصم ${esc(o.discount)}٪ · ${o.items.length} منتج${o.end?" · لحد "+esc(o.end):""} · ${st}</small></span>
+      <button class="btn sec" data-oa="tg" data-i="${i}">${o.active===false?"شغّله":"وقّفه"}</button>
+      <button class="btn sec" data-oa="ed" data-i="${i}">تعديل</button>
+      <button class="btn del" data-oa="dl" data-i="${i}">حذف</button></div>`}).join(""):`<p class="note">مفيش عروض لسه. اضغط «عرض جديد».</p>`;
+}
+function renderOpl(){
+  const q=$("oq").value.trim().toLowerCase();
+  const list=DB.products.filter(p=>!q||(p.ar||"").toLowerCase().includes(q)||(p.cat_ar||"").toLowerCase().includes(q));
+  $("opl").innerHTML=list.length?list.map(p=>`<label><input type="checkbox" data-pid="${esc(p.id)}" ${offSel.has(p.id)?"checked":""}><span style="flex:1">${esc(p.ar)}</span><small>${esc(p.price)} ج.م</small></label>`).join(""):`<p class="note" style="padding:10px">مفيش نتايج</p>`;
+  $("ocnt").textContent=offSel.size+" منتج مختار";
+}
+$("oq").oninput=renderOpl;
+$("opl").addEventListener("change",e=>{const c=e.target.closest("[data-pid]");if(!c)return;c.checked?offSel.add(c.dataset.pid):offSel.delete(c.dataset.pid);$("ocnt").textContent=offSel.size+" منتج مختار"});
+$("oall").onclick=()=>{$("opl").querySelectorAll("[data-pid]").forEach(c=>{offSel.add(c.dataset.pid);c.checked=true});$("ocnt").textContent=offSel.size+" منتج مختار"};
+$("onone").onclick=()=>{offSel.clear();renderOpl()};
+function openOff(i){
+  offIdx=i??null;const o=offIdx!==null?DB.offers[offIdx]:{};
+  $("omt").textContent=offIdx!==null?"تعديل عرض":"عرض جديد";
+  $("ot").value=o.title||"";$("od").value=o.discount||"";$("oe").value=o.end||"";$("ol").value=o.limit||"";$("oq").value="";
+  offSel=new Set(o.items||[]);$("oerr").textContent="";renderOpl();$("om").classList.add("show");
+}
+$("oadd").onclick=()=>openOff();
+$("ocancel").onclick=()=>$("om").classList.remove("show");
+$("om").addEventListener("click",e=>{if(e.target===$("om"))$("om").classList.remove("show")});
+$("osave").onclick=async()=>{
+  const title=$("ot").value.trim(),disc=parseFloat($("od").value),lim=parseInt($("ol").value,10)||0;
+  if(!title)return $("oerr").textContent="اكتب اسم العرض";
+  if(!(disc>0&&disc<100))return $("oerr").textContent="نسبة الخصم لازم تكون بين 1 و 99";
+  if(!offSel.size)return $("oerr").textContent="اختار منتج واحد على الأقل";
+  $("oerr").textContent="";
+  const ok=await run(async()=>{
+    const old=offIdx!==null?DB.offers[offIdx]:null;
+    const o={id:old?old.id:"o"+Date.now().toString(36),title,discount:disc,items:[...offSel],end:$("oe").value||"",limit:lim,active:old?old.active!==false:true};
+    if(old)DB.offers[offIdx]=o;else DB.offers.unshift(o);
+    await saveDB((old?"تعديل عرض: ":"عرض جديد: ")+title);render();
+  },"✅ اتحفظ العرض");
+  if(ok)$("om").classList.remove("show");
+};
+$("offList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-oa]");if(!b)return;const i=+b.dataset.i,o=DB.offers[i];if(!o)return;
+  if(b.dataset.oa==="ed")openOff(i);
+  if(b.dataset.oa==="tg")run(async()=>{o.active=o.active===false;await saveDB((o.active?"تشغيل عرض: ":"إيقاف عرض: ")+o.title);render()},"✅ اتغيّرت حالة العرض");
+  if(b.dataset.oa==="dl"&&confirm("تحذف عرض «"+o.title+"»؟"))run(async()=>{DB.offers.splice(i,1);await saveDB("حذف عرض: "+o.title);render()},"✅ اتحذف العرض");
+});
 
 /* ===== استيراد إكسيل ===== */
 let IMP=null;
@@ -451,7 +544,7 @@ $("list").addEventListener("click",e=>{
   if(a==="edit")openEditor(id);
   if(a==="plus"||a==="minus"){p.qty=Math.max(0,(+p.qty||0)+(a==="plus"?1:-1));render();queueSave()}
   if(a==="del"&&confirm("تحذف «"+p.ar+"» نهائي؟"))run(async()=>{
-    DB.products=DB.products.filter(x=>x.id!==id);await saveDB("حذف: "+p.ar);await delImage(p.img);render();
+    DB.products=DB.products.filter(x=>x.id!==id);DB.offers.forEach(o=>{o.items=o.items.filter(x=>x!==id)});await saveDB("حذف: "+p.ar);await delImage(p.img);render();
   },"✅ اتحذف المنتج");
 });
 $("saveP").onclick=async()=>{
@@ -465,7 +558,7 @@ $("saveP").onclick=async()=>{
     const p=old||{id:Date.now().toString(36),img:""};
     let oldImg=null;const f=$("pi").files[0];
     if(f){const path="images/"+Date.now().toString(36)+".jpg";await putImage(path,await resize(f));oldImg=p.img;p.img=path}
-    Object.assign(p,{ar,price,qty,cat_ar:$("pca").value});delete p.en;delete p.cat_en;
+    Object.assign(p,{ar,price,qty,cat_ar:$("pca").value});delete p.en;delete p.cat_en;delete p.old;
     if(!old)DB.products.unshift(p);
     await saveDB((old?"تعديل: ":"إضافة: ")+ar);
     if(oldImg)await delImage(oldImg);
