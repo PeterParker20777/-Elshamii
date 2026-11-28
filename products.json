@@ -1386,6 +1386,20 @@
  ],
  "offers": [
   {
+   "id": "omx0fovfb",
+   "title": "test",
+   "discount": 50,
+   "items": [
+    "mwzm05de134",
+    "mwzm05de135",
+    "mwzm05de136",
+    "mwzm05de137"
+   ],
+   "end": "",
+   "limit": 0,
+   "active": true
+  },
+  {
    "id": "mwjth23q",
    "title": "عرض نهائيه الاسبوع",
    "discount": 5,
