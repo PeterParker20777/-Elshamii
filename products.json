@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx4d96is",
+   "img": "images/mx4d96is.jpg",
+   "ar": "جاكوار  كاتشب",
+   "price": 10,
+   "qty": 50,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mwzm05de0",
    "img": "images/mx0migve.jpg",
    "qty": 50,
