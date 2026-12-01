@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx4dh18k",
+   "img": "images/mx4dh18k.jpg",
+   "ar": "جاكوار كون بطعم جمبري رانش",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mx4d96is",
    "img": "images/mx4d96is.jpg",
    "ar": "جاكوار  كاتشب",
