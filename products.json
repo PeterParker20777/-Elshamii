@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx5tey8d",
+   "img": "images/mx5tey8d.jpg",
+   "ar": "مكرونة الملكة اسباجتي 400جرام",
+   "price": 17,
+   "qty": 50,
+   "cat_ar": "مكرونة وشعرية"
+  },
+  {
    "id": "mx4dlao1",
    "img": "images/mx4dlao1.jpg",
    "ar": "دوريتوس بطعم الفلفل الحلو",
