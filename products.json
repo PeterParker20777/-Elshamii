@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx5thfv3",
+   "img": "images/mx5thfv3.jpg",
+   "ar": "مكرونتو مكرونة اسباجتي - 350 جم",
+   "price": 12,
+   "qty": 50,
+   "cat_ar": "مكرونة وشعرية"
+  },
+  {
    "id": "mx5tey8d",
    "img": "images/mx5tgcve.jpg",
    "ar": "مكرونة الملكة اسباجتي 400جرام",
