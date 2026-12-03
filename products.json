@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7fi6px",
+   "img": "images/mx7fi6px.jpg",
+   "ar": "شوكولاتة خام دريم 200جرام",
+   "price": 60,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7f7x9l",
    "img": "images/mx7f7x9l.jpg",
    "ar": "جيلي دريم فراولة 70 جرام",
