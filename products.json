@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7ckd5t",
+   "img": "images/mx7ckd5t.jpg",
+   "ar": "كريم شانتيه لباني دريم",
+   "price": 25,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7cd6h0",
    "img": "images/mx7cd6h0.jpg",
    "ar": "كريم شانتيه دريم",
