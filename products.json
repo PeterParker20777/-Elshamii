@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7j0z4g",
+   "img": "images/mx7j0z4g.jpg",
+   "ar": "بن ابو عوف وسط سادة 50جرام",
+   "price": 55,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7iyxbz",
    "img": "images/mx7iyxbz.jpg",
    "ar": "ابو عوف بن وسط محوج  50جرام",
