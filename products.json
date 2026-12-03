@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7cwqsd",
+   "img": "images/mx7cwqsd.jpg",
+   "ar": "دريم كيك شيف كيس 23جرام",
+   "price": 7,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7cqve8",
    "img": "images/mx7cqve8.jpg",
    "ar": "كريم شانتيه حلو الشام",
