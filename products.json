@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7capki",
+   "img": "images/mx7capki.jpg",
+   "ar": "فانيليا تاج الملوك بالسكر",
+   "price": 2,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7c6ekr",
    "img": "images/mx7c6ekr.jpg",
    "ar": "فنيليا دريم بالسكر",
