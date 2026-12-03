@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7btgxt",
+   "img": "images/mx7btgxt.jpg",
+   "ar": "دريم كاكاو خام 80 جرام",
+   "price": 90,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7b75tk",
    "img": "images/mx7b75tk.jpg",
    "ar": "شكولاتة خام دارك دريم",
