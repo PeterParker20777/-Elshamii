@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7iu7z0",
+   "img": "images/mx7iu7z0.jpg",
+   "ar": "قوه ابو عوف وسط سادة 100جرام",
+   "price": 75,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7iqzsz",
    "img": "images/mx7iqzsz.jpg",
    "ar": "شوكولاتة خام للطبخ 100 جرام",
