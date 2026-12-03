@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7i0c9b",
+   "img": "images/mx7i0c9b.jpg",
+   "ar": "بن الشتري محوج فاتح 250 جم",
+   "price": 145,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7hnaga",
    "img": "images/mx7hnaga.jpg",
    "ar": "بن ابو عوف محوج 200ج",
