@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7ij0ka",
+   "img": "images/mx7ij0ka.jpg",
+   "ar": "قوه ابو عوف سادة 100جرام",
+   "price": 80,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7i8q1p",
    "img": "images/mx7i8q1p.jpg",
    "ar": "قوه ابو عوف محوج بالحبهان 100جرام",
