@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7i5e5u",
+   "img": "images/mx7i5e5u.jpg",
+   "ar": "قوه ابو عوف محوج بالحبهان 100جرام",
+   "price": 90,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7i2red",
    "img": "images/mx7i2red.jpg",
    "ar": "ابو عوف ساد فاتح 50جرام",
