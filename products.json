@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7eknlx",
+   "img": "images/mx7eknlx.jpg",
+   "ar": "كريم كراميل دريم 60 جرام",
+   "price": 25,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7eh0i9",
    "img": "images/mx7eh0i9.jpg",
    "ar": "فانيليا دريم شوكولاته 10جرام",
