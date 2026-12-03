@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7b75tk",
+   "img": "images/mx7b75tk.jpg",
+   "ar": "شكولاتة خام دارك دريم",
+   "price": 60,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx5thfv3",
    "img": "images/mx5thfv3.jpg",
    "ar": "مكرونتو مكرونة اسباجتي - 350 جم",
