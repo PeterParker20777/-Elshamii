@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7eh0i9",
+   "img": "images/mx7eh0i9.jpg",
+   "ar": "فانيليا دريم شوكولاته 10جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7d5n2b",
    "img": "images/mx7d5n2b.jpg",
    "ar": "بيكنج بودر دريم 16جرام",
