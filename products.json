@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7hnaga",
+   "img": "images/mx7hnaga.jpg",
+   "ar": "بن ابو عوف محوج 200ج",
+   "price": 185,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7h3dde",
    "img": "images/mx7h3dde.jpg",
    "ar": "كيك فانيليا دريم 400 جرام",
