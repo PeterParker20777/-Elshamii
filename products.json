@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7d5n2b",
+   "img": "images/mx7d5n2b.jpg",
+   "ar": "بيكنج بودر دريم 16جرام",
+   "price": 5,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7cwqsd",
    "img": "images/mx7cwqsd.jpg",
    "ar": "دريم كيك شيف كيس 23جرام",
