@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7fxpo2",
+   "img": "images/mx7fxpo2.jpg",
+   "ar": "دريم كورن فلاور 240 جرام",
+   "price": 30,
+   "qty": 100,
+   "cat_ar": ""
+  },
+  {
    "id": "mx7fi6px",
    "img": "images/mx7fi6px.jpg",
    "ar": "شوكولاتة خام دريم 200جرام",
