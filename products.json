@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7cqve8",
+   "img": "images/mx7cqve8.jpg",
+   "ar": "كريم شانتيه حلو الشام",
+   "price": 20,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7ckd5t",
    "img": "images/mx7ckd5t.jpg",
    "ar": "كريم شانتيه لباني دريم",
