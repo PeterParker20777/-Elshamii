@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7c6ekr",
+   "img": "images/mx7c6ekr.jpg",
+   "ar": "فنيليا دريم بالسكر",
+   "price": 2,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7btgxt",
    "img": "images/mx7btgxt.jpg",
    "ar": "دريم كاكاو خام 80 جرام",
