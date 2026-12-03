@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7iyxbz",
+   "img": "images/mx7iyxbz.jpg",
+   "ar": "ابو عوف بن وسط محوج  50جرام",
+   "price": 55,
+   "qty": 100,
+   "cat_ar": "قهوة وشاي"
+  },
+  {
    "id": "mx7iwmkw",
    "img": "images/mx7iwmkw.jpg",
    "ar": "ابو عوف بن محوج 50 جرام",
