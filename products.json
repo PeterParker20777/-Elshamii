@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx7iqzsz",
+   "img": "images/mx7iqzsz.jpg",
+   "ar": "شوكولاتة خام للطبخ 100 جرام",
+   "price": 35,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7ij0ka",
    "img": "images/mx7ij0ka.jpg",
    "ar": "قوه ابو عوف سادة 100جرام",
