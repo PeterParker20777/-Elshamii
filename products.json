@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx91qkxs",
+   "img": "images/mx91qkxs.jpg",
+   "ar": "زيت عافيه 2.2لتر ذرة",
+   "price": 345,
+   "qty": 50,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx91gai5",
    "img": "images/mx91gai5.jpg",
    "ar": "زيت عافيه ذرة 3لتر",
