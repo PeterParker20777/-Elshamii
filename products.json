@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx90sa67",
+   "img": "images/mx90sa67.jpg",
+   "ar": "زيت اويلكس 1 لتر",
+   "price": 90,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx90mmr6",
    "img": "images/mx90mmr6.jpg",
    "ar": "عافيه زيت دوار الشمس 700 مللى",
