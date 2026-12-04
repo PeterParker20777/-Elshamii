@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx91z68b",
+   "img": "images/mx91z68b.jpg",
+   "ar": "زيت حلو 4.5 لتر",
+   "price": 455,
+   "qty": 10,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx91unr4",
    "img": "images/mx91unr4.jpg",
    "ar": "زيت قلية 2.1 لتر",
