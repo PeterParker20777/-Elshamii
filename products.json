@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx90w6i6",
+   "img": "images/mx90w6i6.jpg",
+   "ar": "زيت الممتاز 2.5 لتر",
+   "price": 250,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx90sa67",
    "img": "images/mx90sa67.jpg",
    "ar": "زيت اويلكس 1 لتر",
