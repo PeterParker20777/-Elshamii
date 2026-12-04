@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx8xw9v7",
+   "img": "images/mx8xw9v7.jpg",
+   "ar": "سمنه كريستال 2 كجم",
+   "price": 330,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx7j0z4g",
    "img": "images/mx7j0z4g.jpg",
    "ar": "بن ابو عوف وسط سادة 50جرام",
