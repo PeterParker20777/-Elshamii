@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx8z1u6s",
+   "img": "images/mx8z1u6s.jpg",
+   "ar": "سمنه روابي قشطة 1.5كجم",
+   "price": 210,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx8ypx21",
    "img": "images/mx8ypx21.jpg",
    "ar": "سمنة روابي 1.5كيلو",
