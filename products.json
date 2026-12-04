@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx91unr4",
+   "img": "images/mx91unr4.jpg",
+   "ar": "زيت قلية 2.1 لتر",
+   "price": 215,
+   "qty": 50,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx91qkxs",
    "img": "images/mx91qkxs.jpg",
    "ar": "زيت عافيه 2.2لتر ذرة",
