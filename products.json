@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx8yjyx0",
+   "img": "images/mx8yjyx0.jpg",
+   "ar": "كرستال سمنه 1.5 ك",
+   "price": 210,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx8xw9v7",
    "img": "images/mx8xw9v7.jpg",
    "ar": "سمنه كريستال2.5كجم",
