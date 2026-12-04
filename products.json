@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx8zt9o5",
+   "img": "images/mx8zt9o5.jpg",
+   "ar": "هاينز صلصة طماطم 360 جرام",
+   "price": 40,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx8zjaqa",
    "img": "images/mx8zjaqa.jpg",
    "ar": "جنة سمن نيوزيلندي - 1.5 كجم",
