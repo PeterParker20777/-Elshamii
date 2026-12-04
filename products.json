@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx91gai5",
+   "img": "images/mx91gai5.jpg",
+   "ar": "زيت عافيه ذرة 3لتر",
+   "price": 355,
+   "qty": 50,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx91ciai",
    "img": "images/mx91ciai.jpg",
    "ar": "زيت دره كريستال 1لتر",
