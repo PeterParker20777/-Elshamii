@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mx8ypx21",
+   "img": "images/mx8ypx21.jpg",
+   "ar": "سمنة روابي 1.5كيلو",
+   "price": 205,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx8yjyx0",
    "img": "images/mx8yjyx0.jpg",
    "ar": "كرستال سمنه 1.5 ك",
