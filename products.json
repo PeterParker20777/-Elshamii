@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxad6yd9",
+   "img": "images/mxad6yd9.jpg",
+   "ar": "ملبس هولز بنكهة المنثول",
+   "price": 10,
+   "qty": 50,
+   "cat_ar": "شيكولاتة وبسكويت وحلويات"
+  },
+  {
    "id": "mxacjqav",
    "img": "images/mxacjqav.jpg",
    "ar": "البوادي طحينه ظرف 20 جم",
