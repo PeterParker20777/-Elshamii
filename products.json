@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxacjqav",
+   "img": "images/mxacjqav.jpg",
+   "ar": "البوادي طحينه ظرف 20 جم",
+   "price": 5,
+   "qty": 100,
+   "cat_ar": "مستلزمات الخبز والمطبخ"
+  },
+  {
    "id": "mx91z68b",
    "img": "images/mx91z68b.jpg",
    "ar": "زيت حلو 4.5 لتر",
