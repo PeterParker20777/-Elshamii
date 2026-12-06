@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbjh0ep",
+   "img": "images/mxbjh0ep.jpg",
+   "ar": "بيج شيبس بالجبنه المتبله 55- 65 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbjb9rj",
    "img": "images/mxbjb9rj.jpg",
    "ar": "تايجر فلفل حلو 55- 65 جرام",
