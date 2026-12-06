@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbp22sr",
+   "img": "images/mxbp22sr.jpg",
+   "ar": "شيبسى كبير اللمه فلفل حلو 86 - 96 جرام",
+   "price": 15,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbou0cy",
    "img": "images/mxbou0cy.jpg",
    "ar": "شيبسى كبير اللمه طماطم 155 -165 جرام",
