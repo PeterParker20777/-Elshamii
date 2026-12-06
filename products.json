@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbn7ytb",
+   "img": "images/mxbn7ytb.jpg",
+   "ar": "شيبسى كبير اللمه خل و ملح جامبو 109-119 جرام",
+   "price": 15,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbn4thm",
    "img": "images/mxbn4thm.jpg",
    "ar": "شيبسى كبير اللمه كباب جامبو 90 - 100 جرام",
