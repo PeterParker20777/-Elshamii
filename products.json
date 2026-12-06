@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbou0cy",
+   "img": "images/mxbou0cy.jpg",
+   "ar": "شيبسى كبير اللمه طماطم 155 -165 جرام",
+   "price": 20,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbojxd4",
    "img": "images/mxbojxd4.jpg",
    "ar": "تايجر جبنه متبله 55- 65 جرام",
