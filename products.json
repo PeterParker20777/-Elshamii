@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbr9rax",
+   "img": "images/mxbr9rax.jpg",
+   "ar": "صن بايتس مخبوز جبنه متبله",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbpnrx4",
    "img": "images/mxbpnrx4.jpg",
    "ar": "كرانشى رقائق بطاطس بالسجق الحار 56 -66 جرام",
