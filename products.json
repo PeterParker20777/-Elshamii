@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbnbk2j",
+   "img": "images/mxbnbk2j.jpg",
+   "ar": "شيبسى كبير اللمه جبنه متبله جامبو 74-84 جرام",
+   "price": 15,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbn7ytb",
    "img": "images/mxbn7ytb.jpg",
    "ar": "شيبسى كبير اللمه خل و ملح جامبو 109-119 جرام",
