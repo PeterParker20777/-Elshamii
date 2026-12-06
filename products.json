@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbocls6",
+   "img": "images/mxbocls6.jpg",
+   "ar": "تايجر شطه وليمون 54-64 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxboair3",
    "img": "images/mxboair3.jpg",
    "ar": "تايجر مكس تشيز 52 - 62 جرام",
