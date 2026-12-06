@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbojxd4",
+   "img": "images/mxbojxd4.jpg",
+   "ar": "تايجر جبنه متبله 55- 65 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbogs0q",
    "img": "images/mxbogs0q.jpg",
    "ar": "تايجر اكسلانس شيبسى طعم سموكى تشيز 90- 100 جرام",
