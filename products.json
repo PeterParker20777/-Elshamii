@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbnpdxl",
+   "img": "images/mxbnpdxl.jpg",
+   "ar": "كرانشى شطه و ليمون 48 - 58 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbnbk2j",
    "img": "images/mxbnbk2j.jpg",
    "ar": "شيبسى كبير اللمه جبنه متبله جامبو 74-84 جرام",
