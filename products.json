@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbl1qcf",
+   "img": "images/mxbl1qcf.jpg",
+   "ar": "تايجر طماطم 55- 65 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbk6y8i",
    "img": "images/mxbk6y8i.jpg",
    "ar": "تايجر طعم الكباب 55 - 65 جرام",
