@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbjzh72",
+   "img": "images/mxbjzh72.jpg",
+   "ar": "دوريتوس حار نار بالليمون جامبو 54 - 64 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbjursr",
    "img": "images/mxbjursr.jpg",
    "ar": "بيج شيبس صلصه مكسيكيه 55-65 جرام",
