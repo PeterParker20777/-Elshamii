@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbn4thm",
+   "img": "images/mxbn4thm.jpg",
+   "ar": "شيبسى كبير اللمه كباب جامبو 90 - 100 جرام",
+   "price": 15,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbmz6r7",
    "img": "images/mxbmz6r7.jpg",
    "ar": "بيج شيبس صلصه مكسيكيه 55-65 جرام",
