@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxboair3",
+   "img": "images/mxboair3.jpg",
+   "ar": "تايجر مكس تشيز 52 - 62 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbnpdxl",
    "img": "images/mxbnpdxl.jpg",
    "ar": "كرانشى شطه و ليمون 48 - 58 جرام",
