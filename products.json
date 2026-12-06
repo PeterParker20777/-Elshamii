@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbogs0q",
+   "img": "images/mxbogs0q.jpg",
+   "ar": "تايجر اكسلانس شيبسى طعم سموكى تشيز 90- 100 جرام",
+   "price": 20,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbocls6",
    "img": "images/mxbocls6.jpg",
    "ar": "تايجر شطه وليمون 54-64 جرام",
