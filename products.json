@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbjb9rj",
+   "img": "images/mxbjb9rj.jpg",
+   "ar": "تايجر فلفل حلو 55- 65 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxad6yd9",
    "img": "images/mxad6yd9.jpg",
    "ar": "ملبس هولز بنكهة المنثول",
