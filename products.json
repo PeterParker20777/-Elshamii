@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbpnrx4",
+   "img": "images/mxbpnrx4.jpg",
+   "ar": "كرانشى رقائق بطاطس بالسجق الحار 56 -66 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbphvvc",
    "img": "images/mxbphvvc.jpg",
    "ar": "كرانشى فلفل حلو 48-58 جرام",
