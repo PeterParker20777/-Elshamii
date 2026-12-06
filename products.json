@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbjqk2z",
+   "img": "images/mxbjqk2z.jpg",
+   "ar": "شيبسى جبنه 53 - 63 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbjmkoz",
    "img": "images/mxbjmkoz.jpg",
    "ar": "شيبسى كبير اللمه كباب عالفحم 53 - 63 جرام",
