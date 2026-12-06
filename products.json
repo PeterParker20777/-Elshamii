@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbphvvc",
+   "img": "images/mxbphvvc.jpg",
+   "ar": "كرانشى فلفل حلو 48-58 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbp22sr",
    "img": "images/mxbp22sr.jpg",
    "ar": "شيبسى كبير اللمه فلفل حلو 86 - 96 جرام",
