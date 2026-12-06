@@ -10,6 +10,14 @@
  },
  "products": [
   {
+   "id": "mxbjmkoz",
+   "img": "images/mxbjmkoz.jpg",
+   "ar": "شيبسى كبير اللمه كباب عالفحم 53 - 63 جرام",
+   "price": 10,
+   "qty": 100,
+   "cat_ar": "شيبسي وسناكس"
+  },
+  {
    "id": "mxbjh0ep",
    "img": "images/mxbjh0ep.jpg",
    "ar": "بيج شيبس بالجبنه المتبله 55- 65 جرام",
